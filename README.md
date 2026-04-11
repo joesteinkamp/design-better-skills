@@ -1,0 +1,121 @@
+# AI Design Skills Knowledge Base
+
+A comprehensive knowledge base of design skills that help AI produce better web and mobile app designs. Each skill is a self-contained reference document with opinionated principles, practical patterns, inline code examples, and anti-patterns.
+
+## How to Use
+
+- **General design tasks**: Load `SKILL.md` (the master orchestrator) — it analyzes your request and guides you to the right skills
+- **Specific design areas**: Load individual skill files directly for focused guidance
+- **Multiple concerns**: Load several related skills together (each is 800–1500 lines, designed to fit in AI context windows)
+
+## Skill Index
+
+### Core
+| Skill | Description |
+|-------|-------------|
+| [Design Thinking](skills/core/design-thinking.md) | Context analysis, aesthetic direction, differentiation strategies |
+| [Visual Hierarchy](skills/core/visual-hierarchy.md) | Eye flow, emphasis, Gestalt principles, scanning patterns |
+| [Typography](skills/core/typography.md) | Type scales, font pairing, fluid type, readability |
+| [Color Systems](skills/core/color-systems.md) | Palettes, dark mode, semantic tokens, theme architecture |
+| [Spacing & Layout](skills/core/spacing-and-layout.md) | Grid systems, whitespace, density, spatial composition |
+
+### UI Components
+| Skill | Description |
+|-------|-------------|
+| [Component Patterns](skills/ui/component-patterns.md) | Buttons, cards, modals, tables, lists, badges |
+| [Form Design](skills/ui/form-design.md) | Inputs, validation, multi-step forms, error states |
+| [Navigation Patterns](skills/ui/navigation-patterns.md) | Nav bars, sidebars, tabs, command palette, breadcrumbs |
+| [Data Display](skills/ui/data-display.md) | Detail views, timelines, empty states, status indicators |
+| [Feedback & Status](skills/ui/feedback-and-status.md) | Toasts, alerts, progress indicators, skeleton screens |
+
+### UX
+| Skill | Description |
+|-------|-------------|
+| [User Flows](skills/ux/user-flows.md) | Onboarding, authentication, checkout, error recovery |
+| [Information Architecture](skills/ux/information-architecture.md) | Content structure, hierarchy, wayfinding, IA principles |
+| [Interaction Patterns](skills/ux/interaction-patterns.md) | Click, hover, drag, swipe, keyboard shortcuts |
+| [Content Strategy](skills/ux/content-strategy.md) | Microcopy, error messages, CTAs, empty state copy |
+
+### Design Systems
+| Skill | Description |
+|-------|-------------|
+| [Design Tokens](skills/systems/design-tokens.md) | Token architecture, naming conventions, theme mapping |
+| [Component API Design](skills/systems/component-api-design.md) | Props, variants, slots, composition patterns |
+| [Documentation](skills/systems/documentation.md) | Design system docs, usage guidelines, do/don't patterns |
+
+### Responsive
+| Skill | Description |
+|-------|-------------|
+| [Responsive Strategy](skills/responsive/responsive-strategy.md) | Breakpoints, fluid vs adaptive, container queries |
+| [Mobile First](skills/responsive/mobile-first.md) | Progressive enhancement, content priority, touch targets |
+| [Responsive Patterns](skills/responsive/responsive-patterns.md) | Responsive tables, navigation, grids, modals |
+
+### Mobile
+| Skill | Description |
+|-------|-------------|
+| [iOS Design](skills/mobile/ios-design.md) | Human Interface Guidelines, SF Symbols, iOS patterns |
+| [Android Design](skills/mobile/android-design.md) | Material Design 3, dynamic color, Android patterns |
+| [Mobile UX Patterns](skills/mobile/mobile-ux-patterns.md) | Bottom sheets, gestures, pull-to-refresh, offline-first |
+| [Cross-Platform](skills/mobile/cross-platform.md) | Shared patterns, platform divergences, when to adapt |
+
+### Accessibility
+| Skill | Description |
+|-------|-------------|
+| [Accessibility Foundations](skills/accessibility/accessibility-foundations.md) | WCAG, semantic HTML, ARIA, landmark roles |
+| [Keyboard & Focus](skills/accessibility/keyboard-and-focus.md) | Tab order, focus traps, skip links, roving tabindex |
+| [Screen Reader](skills/accessibility/screen-reader.md) | Live regions, announcements, landmarks, hidden text |
+| [Visual Accessibility](skills/accessibility/visual-accessibility.md) | Contrast, color blindness, reduced motion, zoom |
+
+### Motion
+| Skill | Description |
+|-------|-------------|
+| [Animation Principles](skills/motion/animation-principles.md) | Timing, easing, purpose-driven animation, restraint |
+| [Micro-Interactions](skills/motion/micro-interactions.md) | Hover effects, toggles, loading states, success animations |
+| [Page Transitions](skills/motion/page-transitions.md) | Route transitions, FLIP technique, View Transitions API |
+
+### Data Visualization
+| Skill | Description |
+|-------|-------------|
+| [Chart Design](skills/data-viz/chart-design.md) | Chart type selection, axes, legends, accessible charts |
+| [Dashboard Design](skills/data-viz/dashboard-design.md) | KPI cards, filters, drill-down, real-time data display |
+| [Data-Heavy UI](skills/data-viz/data-heavy-ui.md) | Large tables, virtual scroll, bulk actions, search/filter |
+
+### Performance
+| Skill | Description |
+|-------|-------------|
+| [Perceived Performance](skills/performance/perceived-performance.md) | Skeleton screens, optimistic UI, progressive loading |
+| [Design for Performance](skills/performance/design-for-performance.md) | Font loading, image optimization, CLS prevention |
+
+## Skill File Format
+
+Every skill follows a consistent structure:
+
+```
+---
+name: skill-name
+description: One-line description
+category: core | ui | ux | systems | responsive | mobile | accessibility | motion | data-viz | performance
+related: [list of related skill paths]
+platforms: web | mobile | both
+---
+
+# Title
+> Summary
+
+## Principles — Opinionated, actionable guidelines
+## Patterns — Implementations with inline code
+## Anti-Patterns — What to avoid and why
+## Platform Considerations — Web/iOS/Android specifics
+## Accessibility Notes — Key a11y considerations
+## Related Skills — Links to companion skills
+## Checklist — Quality verification items
+```
+
+## Contributing
+
+To add a new skill:
+1. Create a markdown file in the appropriate `skills/` subdirectory
+2. Follow the skill file format above
+3. Add cross-references to related skills (both in YAML frontmatter and inline)
+4. Update this README's skill index
+5. Update `SKILL.md` orchestrator references
