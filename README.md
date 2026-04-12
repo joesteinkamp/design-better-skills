@@ -10,6 +10,26 @@ A comprehensive knowledge base of design skills that help AI produce better web 
 
 ## Skill Index
 
+### Aesthetics (Commit to a Direction)
+| Skill | Description |
+|-------|-------------|
+| [Aesthetic Direction](skills/aesthetics/aesthetic-direction.md) | 12-tone taxonomy with commitment rules — pick one aesthetic before coding |
+| [Typography Pairings](skills/aesthetics/typography-pairings.md) | Aesthetic-specific font palettes with anti-convergence rules |
+| [Differentiation](skills/aesthetics/differentiation.md) | The "one unforgettable element" framework |
+| [Hero & First Viewport](skills/aesthetics/hero-and-first-viewport.md) | Composition rules and hero-grade brand signaling |
+
+### Quality (Avoid AI Slop)
+| Skill | Description |
+|-------|-------------|
+| [AI Slop Anti-Patterns](skills/quality/ai-slop-anti-patterns.md) | Explicit blacklists — fonts, colors, layouts, patterns to refuse |
+| [Evaluation Criteria](skills/quality/evaluation-criteria.md) | Self-critique rubric to catch slop before shipping |
+
+### Meta (How to Use These Skills)
+| Skill | Description |
+|-------|-------------|
+| [Prompting Patterns](skills/meta/prompting-patterns.md) | Atomic instructions, Lego modularity, starter prompts |
+| [Activation Strategy](skills/meta/activation-strategy.md) | Three-tier loading — always-on / glob-triggered / agent-requested |
+
 ### Core
 | Skill | Description |
 |-------|-------------|

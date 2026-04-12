@@ -28,6 +28,8 @@ platforms: both
 
 6. **Design for the daily user, not the demo.** The first impression matters, but the 500th session matters more. Prioritize efficiency and clarity for repeated use over flashy first-run experiences.
 
+7. **Intentionality beats intensity.** Match implementation complexity to your aesthetic commitment. Maximalist designs need elaborate code with layered effects. Minimalist designs need precision and restraint. A minimalist design with half-hearted flourishes is worse than either extreme. See [`aesthetic-direction.md`](../aesthetics/aesthetic-direction.md) for commitment rules.
+
 ---
 
 ## Patterns

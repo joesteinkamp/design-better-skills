@@ -449,6 +449,10 @@ Stop using blue-and-gray. Here are opinionated, memorable palettes:
 
 ## Anti-Patterns
 
+**Color blacklist:** purple-to-blue gradients on white, generic "SaaS blue" accent without reason, rainbow conic gradients, iridescent/holographic backgrounds, pastel purple-pink-blue wellness-app combos. See [AI Slop Anti-Patterns](../quality/ai-slop-anti-patterns.md) for the full list.
+
+**Prefer:** dominant color with sharp, restrained accents over evenly-distributed palettes. A single committed accent applied sparingly outperforms a safe 5-color palette.
+
 ### The Purple Gradient
 Purple-to-blue gradient backgrounds are the most identifiable AI-generated aesthetic cliche. If you see one, redesign immediately.
 

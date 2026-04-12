@@ -21,6 +21,8 @@ platforms: both
 3. **GPU-accelerated properties only.** Animate `transform` and `opacity`. Animating `width`, `height`, `margin`, or `top` triggers layout recalculation and janks.
 4. **Reduced motion is a first-class experience.** ~30% of iOS users have reduced motion enabled. Design the no-animation experience first.
 
+5. **One orchestrated page-load beats scattered micro-interactions.** A single well-timed entrance animation (staggered reveal of composition elements) creates more delight than six unrelated hover effects. Pick one moment for motion to shine; keep the rest of the interface quiet.
+
 ---
 
 ## Patterns

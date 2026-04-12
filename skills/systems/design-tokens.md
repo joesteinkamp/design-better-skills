@@ -17,7 +17,7 @@ platforms: both
 ## Principles
 
 1. **Three tiers: global → semantic → component.** Raw values (blue-500) map to semantic roles (color-accent) which map to component usage (button-bg). Never skip tiers.
-2. **Semantic names over descriptive names.** `--color-danger` not `--color-red`. Semantics survive rebranding; descriptions don't.
+2. **Semantic names over descriptive names.** `--color-danger` not `--color-red`. Semantics survive rebranding; descriptions don't. In component code, never write `text-white` or `bg-blue-500` — always reach for semantic tokens like `text-foreground` or `bg-accent`. Direct color classes leak implementation into consumers.
 3. **Tokens are the API of your design system.** Changing a token changes every component that uses it. This is power — and responsibility.
 4. **Every magic number is a missing token.** If you wrote `padding: 13px`, you need a token.
 

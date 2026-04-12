@@ -457,6 +457,9 @@ modal.close();     // Closes, returns focus to trigger
 
 ## Anti-Patterns
 
+### The Decardification Rule
+**If removing the border, background, shadow, and radius doesn't hurt comprehension — it wasn't a card.** LLMs default to wrapping every content block in a card with rounded corners and subtle shadow. Most content doesn't need this chrome. Before wrapping in a card, ask: does this cluster of info need to be *separable* from what's around it? See [AI Slop Anti-Patterns](../quality/ai-slop-anti-patterns.md).
+
 ### Missing States
 Shipping a button without hover, focus, active, and disabled styles. Every state must be designed.
 

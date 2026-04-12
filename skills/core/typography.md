@@ -454,6 +454,8 @@ When performance matters most or native feel is the goal:
 
 ## Anti-Patterns
 
+**Font blacklist:** Inter, Roboto, Arial, Space Grotesk, Montserrat, Lato, Open Sans, Poppins — these are LLM defaults. See [AI Slop Anti-Patterns](../quality/ai-slop-anti-patterns.md) for the full list and [Typography Pairings](../aesthetics/typography-pairings.md) for aesthetic-specific replacements.
+
 ### Too Many Fonts
 More than 2-3 font families creates visual chaos and hurts performance. One display + one body + optionally one mono is the maximum.
 

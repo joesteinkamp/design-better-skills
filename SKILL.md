@@ -42,10 +42,14 @@ Commit to a bold, clear direction. Generic is the enemy. Pick one or blend inten
 
 ### 3. Identify Design Concerns
 
-Map your task to the skills you need to load:
+Map your task to the skills you need to load. **Always-on foundation skills** (load for any task): `skills/aesthetics/aesthetic-direction.md`, `skills/quality/ai-slop-anti-patterns.md`, `skills/core/design-thinking.md`, `skills/quality/evaluation-criteria.md`. See `skills/meta/activation-strategy.md` for the full loading model.
 
 | If your task involves... | Load these skills |
 |--------------------------|-------------------|
+| **Any design task (foundation)** | `skills/aesthetics/aesthetic-direction.md` + `skills/quality/ai-slop-anti-patterns.md` + `skills/quality/evaluation-criteria.md` |
+| Landing pages, marketing, brand sites | `skills/aesthetics/hero-and-first-viewport.md` + `skills/aesthetics/differentiation.md` |
+| Font selection | `skills/aesthetics/typography-pairings.md` + `skills/core/typography.md` |
+| Prompting another AI to do design | `skills/meta/prompting-patterns.md` |
 | Any interface design | `skills/core/design-thinking.md` + `skills/core/visual-hierarchy.md` |
 | Choosing fonts | `skills/core/typography.md` |
 | Color palette or dark mode | `skills/core/color-systems.md` |
@@ -113,7 +117,20 @@ Every interface must be usable with keyboard only, screen readers, and under var
 
 ## Anti-Patterns Index
 
-### Generic AI Aesthetics (Avoid at All Costs)
+**See [`skills/quality/ai-slop-anti-patterns.md`](skills/quality/ai-slop-anti-patterns.md) for the full, opinionated blacklist.**
+
+### Anti-Convergence Clause
+LLMs converge on recognizable defaults even when instructed to vary. These defaults are the fingerprint of AI-generated design. Reject them on sight:
+
+- **Fonts to refuse:** Inter, Roboto, Arial, Space Grotesk, Montserrat, Lato (as defaults)
+- **Colors to refuse:** Purple-to-blue gradients on white, generic SaaS blue accent, neutral gray scales
+- **Layouts to refuse:** 3-column feature grid, pill clusters, stat strips, inset hero images, boxed promos
+- **Patterns to refuse:** Universal 16px border-radius, subtle shadow on every card, every section wrapped in a card
+
+### The Decardification Rule
+**If removing the border, background, shadow, and radius doesn't hurt comprehension — it wasn't a card.** Most content doesn't need to be boxed. Cards exist for genuine grouping, not visual variety.
+
+### Generic AI Aesthetics (Legacy List)
 - Purple-to-blue gradients on white backgrounds
 - Inter, Roboto, or Arial as the only font
 - Identical card grids with rounded corners and subtle shadows
