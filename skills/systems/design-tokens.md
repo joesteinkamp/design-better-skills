@@ -1,18 +1,48 @@
 ---
 name: design-tokens
-description: Token architecture, naming conventions, CSS custom properties, multi-theme support, and token organization.
+description: Token architecture, naming conventions, DTCG-formatted source of truth, CSS custom properties, multi-theme support, and token organization.
 category: systems
 related:
   - skills/core/color-systems.md
   - skills/core/typography.md
   - skills/core/spacing-and-layout.md
   - skills/systems/component-api-design.md
+  - skills/systems/component-manifest.md
 platforms: both
 ---
 
 # Design Tokens
 
 > Design tokens are the single source of truth for design decisions — colors, spacing, typography, elevation, motion — encoded as named variables. They bridge design and code, enable theming, and ensure consistency across an entire product.
+
+A canonical, DTCG-formatted starter lives at [`examples/design-tokens.json`](../../examples/design-tokens.json). Treat that file as the spec format you fill in for your design language; the CSS examples below illustrate how those tokens render at the consumption layer.
+
+## Source of Truth: DTCG JSON
+
+The canonical token file uses the [W3C Design Tokens Community Group](https://design-tokens.github.io/community-group/format/) format. A leaf token has `$value` and `$type`; aliases use `{group.subgroup.token}` references; groups can carry a `$description`.
+
+```json
+{
+  "color": {
+    "primitive": {
+      "accent": {
+        "500": { "$value": "#3a63e0", "$type": "color" },
+        "600": { "$value": "#2a4cc2", "$type": "color" }
+      }
+    },
+    "semantic": {
+      "action": {
+        "primary": {
+          "background":      { "$value": "{color.primitive.accent.500}", "$type": "color" },
+          "backgroundHover": { "$value": "{color.primitive.accent.600}", "$type": "color" }
+        }
+      }
+    }
+  }
+}
+```
+
+Why DTCG: it's framework-neutral (transformers like Style Dictionary, Terrazzo, and Tokens Studio consume it directly to emit CSS, Swift, Compose, Tailwind config, etc.) and it's the format the component manifest expects when binding component properties to tokens.
 
 ## Principles
 
@@ -182,15 +212,18 @@ Rules:
 - [Typography](../core/typography.md) — font tokens
 - [Spacing & Layout](../core/spacing-and-layout.md) — spacing tokens
 - [Component API Design](component-api-design.md) — using tokens in component APIs
+- [Component Manifest](component-manifest.md) — enumerated component contract that binds to these tokens
 
 ---
 
 ## Checklist
 
-- [ ] Three-tier token architecture (global → semantic → component)
+- [ ] Canonical tokens file exists in DTCG JSON format (see `examples/design-tokens.json`)
+- [ ] Three-tier token architecture (primitive → semantic → component)
 - [ ] All design decisions encoded as tokens (no magic numbers)
-- [ ] Semantic naming used at tier 2+
+- [ ] Semantic naming used at tier 2+; components only consume tier 2 or tier 3
 - [ ] Dark mode implemented via token overrides
 - [ ] All tokens use relative units where appropriate
 - [ ] Token names follow consistent naming convention
 - [ ] Tokens documented with intended usage
+- [ ] Component manifest references tokens via DTCG aliases, not inline values

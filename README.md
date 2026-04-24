@@ -1,12 +1,30 @@
-# AI Design Skills Knowledge Base
+# Design Language Template
 
-A comprehensive knowledge base of design skills that help AI produce better web and mobile app designs. Each skill is a self-contained reference document with opinionated principles, practical patterns, inline code examples, and anti-patterns.
+A template for specifying a **design language** that AI can read, generate from, and lint against. It bundles three layers that together close the gap from values to judgment:
+
+1. **Tokens** — a DTCG-formatted source of truth for colors, spacing, typography, motion, etc. → [`examples/design-tokens.json`](examples/design-tokens.json)
+2. **Component manifest** — the enumerated, closed set of components with prop schemas, states, slots, token bindings, and constraints. → [`examples/component-manifest.json`](examples/component-manifest.json)
+3. **Skills** — opinionated guidance the AI loads on demand: aesthetic direction, anti-slop, component patterns, accessibility, motion, and more. → [`SKILL.md`](SKILL.md) and [`skills/`](skills/)
+
+Fork this repo, replace the example tokens and components with your design language's canonical decisions, edit the skills to reflect your house style and refusals, and you have a portable specification any AI agent can consume.
 
 ## How to Use
 
-- **General design tasks**: Load `SKILL.md` (the master orchestrator) — it analyzes your request and guides you to the right skills
-- **Specific design areas**: Load individual skill files directly for focused guidance
-- **Multiple concerns**: Load several related skills together (each is 800–1500 lines, designed to fit in AI context windows)
+- **As a template**: fork this repo, then customize `examples/design-tokens.json`, `examples/component-manifest.json`, and the skills under `skills/quality/` and `skills/aesthetics/` to match your design language.
+- **General design tasks**: Load `SKILL.md` (the master orchestrator) — it analyzes your request and guides you to the right skills.
+- **Specific design areas**: Load individual skill files directly for focused guidance.
+- **Multiple concerns**: Load several related skills together (each is 800–1500 lines, designed to fit in AI context windows).
+
+## Specification Files
+
+These files are the canonical, machine-readable parts of the design language. AI generators should treat them as authoritative.
+
+| File | Purpose |
+|------|---------|
+| [`examples/design-tokens.json`](examples/design-tokens.json) | DTCG-formatted token source of truth (primitive → semantic tiers) |
+| [`examples/component-manifest.json`](examples/component-manifest.json) | Enumerated component contract with props, states, slots, token bindings, and constraints |
+| [`skills/quality/ai-slop-anti-patterns.md`](skills/quality/ai-slop-anti-patterns.md) | Explicit refusals — fonts, gradients, layouts, patterns to reject |
+| [`skills/aesthetics/aesthetic-direction.md`](skills/aesthetics/aesthetic-direction.md) | The 12-tone aesthetic taxonomy — pick one identity before generating |
 
 ## Skill Index
 
@@ -59,8 +77,9 @@ A comprehensive knowledge base of design skills that help AI produce better web 
 ### Design Systems
 | Skill | Description |
 |-------|-------------|
-| [Design Tokens](skills/systems/design-tokens.md) | Token architecture, naming conventions, theme mapping |
+| [Design Tokens](skills/systems/design-tokens.md) | DTCG token architecture, naming conventions, theme mapping |
 | [Component API Design](skills/systems/component-api-design.md) | Props, variants, slots, composition patterns |
+| [Component Manifest](skills/systems/component-manifest.md) | Enumerated component contract — closed set of components with token bindings |
 | [Documentation](skills/systems/documentation.md) | Design system docs, usage guidelines, do/don't patterns |
 
 ### Responsive
@@ -131,7 +150,15 @@ platforms: web | mobile | both
 ## Checklist — Quality verification items
 ```
 
-## Contributing
+## Customizing the Template
+
+This repo is meant to be forked and adapted. Typical customization order:
+
+1. **Replace `examples/design-tokens.json`** with your design language's canonical token values. Preserve the DTCG structure and the primitive → semantic tier split.
+2. **Replace `examples/component-manifest.json`** with your enumerated component set. Bind every component to your tokens via `{group.subgroup.token}` aliases. Treat the manifest as closed — generators must refuse components not in it.
+3. **Edit `skills/aesthetics/aesthetic-direction.md`** to reflect the aesthetic identity you've committed to (or trim the taxonomy down to your one).
+4. **Edit `skills/quality/ai-slop-anti-patterns.md`** to encode your house refusals (banned fonts, banned patterns, banned color combinations).
+5. **Add or trim skills** in `skills/` to match the surfaces you care about (e.g., remove `mobile/` if you're web-only).
 
 To add a new skill:
 1. Create a markdown file in the appropriate `skills/` subdirectory

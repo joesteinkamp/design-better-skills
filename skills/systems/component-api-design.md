@@ -5,6 +5,7 @@ category: systems
 related:
   - skills/ui/component-patterns.md
   - skills/systems/design-tokens.md
+  - skills/systems/component-manifest.md
   - skills/systems/documentation.md
 platforms: both
 ---
@@ -12,6 +13,8 @@ platforms: both
 # Component API Design
 
 > A component API is the contract between the component and its consumer. Well-designed APIs are predictable, composable, and hard to misuse. They use sensible defaults so the simple case is simple, and offer escape hatches for complex cases.
+
+This skill teaches the principles behind a good component API. Once you have the principles, encode the resulting components as enumerated entries in a [component manifest](component-manifest.md) — that's the machine-checkable contract a generator consumes. See [`examples/component-manifest.json`](../../examples/component-manifest.json) for the canonical format.
 
 ## Principles
 
@@ -151,6 +154,7 @@ CSS classes work on any element. The styling is separate from the semantics.
 
 - [Component Patterns](../ui/component-patterns.md) — visual implementation of components
 - [Design Tokens](design-tokens.md) — tokens powering component styles
+- [Component Manifest](component-manifest.md) — encoding the API as a machine-checkable contract
 - [Documentation](documentation.md) — documenting component APIs
 
 ---
