@@ -1,0 +1,252 @@
+{
+  "$schema": "./component-manifest.schema.json",
+  "$description": "Enumerated component contract for the design language. AI generators MUST treat this list as closed: do not invent components that are not declared here, and do not introduce variants, sizes, states, or token bindings beyond what each entry permits. To add or change a component, extend this manifest first — then implement.",
+  "version": "0.1.0",
+  "tokens": "./design-tokens.json",
+
+  "conventions": {
+    "$description": "Cross-cutting rules that apply to every component entry below.",
+    "naming": "PascalCase component names; camelCase prop names; kebab-case slot names.",
+    "sizing": "All components share the size scale {sm, md, lg}. A Button[size=md] aligns vertically with an Input[size=md].",
+    "states": "Every interactive component MUST declare default, hover, focus, active, disabled. Loading and error are required where applicable.",
+    "tokenBindings": "Component token bindings reference the semantic tier of design-tokens.json (color.semantic.*, dimension.*, typography.style.*). Direct primitive references are forbidden.",
+    "polymorphism": "Components may render as alternative HTML elements via the 'as' prop, but only the elements listed in 'polymorphic' are allowed."
+  },
+
+  "components": {
+    "Button": {
+      "description": "Primary interactive element for triggering an action. One primary button per view.",
+      "element": "button",
+      "polymorphic": ["button", "a"],
+      "props": {
+        "variant": {
+          "type": "enum",
+          "values": ["primary", "secondary", "ghost", "danger"],
+          "default": "secondary"
+        },
+        "size": {
+          "type": "enum",
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "iconOnly": {
+          "type": "boolean",
+          "default": false,
+          "requires": ["aria-label"]
+        }
+      },
+      "states": ["default", "hover", "focus", "active", "disabled", "loading"],
+      "slots": {
+        "leading-icon":  { "accepts": ["Icon"], "optional": true },
+        "children":      { "accepts": ["text", "Icon"], "optional": false },
+        "trailing-icon": { "accepts": ["Icon"], "optional": true }
+      },
+      "tokens": {
+        "primary": {
+          "background":      "{color.semantic.action.primary.background}",
+          "backgroundHover": "{color.semantic.action.primary.backgroundHover}",
+          "foreground":      "{color.semantic.action.primary.foreground}"
+        },
+        "danger": {
+          "background":      "{color.semantic.action.danger.background}",
+          "backgroundHover": "{color.semantic.action.danger.backgroundHover}",
+          "foreground":      "{color.semantic.action.danger.foreground}"
+        },
+        "shape": {
+          "radius":      "{dimension.radius.md}",
+          "borderWidth": "{dimension.border.thin}"
+        },
+        "spacing": {
+          "sm": { "paddingX": "{dimension.space.3}", "paddingY": "{dimension.space.1}", "gap": "{dimension.space.1}" },
+          "md": { "paddingX": "{dimension.space.4}", "paddingY": "{dimension.space.2}", "gap": "{dimension.space.2}" },
+          "lg": { "paddingX": "{dimension.space.6}", "paddingY": "{dimension.space.3}", "gap": "{dimension.space.2}" }
+        },
+        "text": "{typography.style.label}",
+        "motion": {
+          "duration": "{motion.duration.fast}",
+          "easing":   "{motion.easing.standard}"
+        }
+      },
+      "accessibility": {
+        "role": "button",
+        "minTouchTarget": "44px",
+        "requires": [
+          "Icon-only buttons MUST provide aria-label.",
+          "Disabled buttons MUST use aria-disabled and explain why disabled (tooltip or inline help).",
+          "Loading buttons MUST set aria-busy=true and remain focusable."
+        ]
+      },
+      "constraints": [
+        "At most one Button[variant=primary] per visible view.",
+        "Do not stack more than 3 Buttons in a row — collapse extras into a Menu.",
+        "Do not use Button as a navigation affordance — use Link for in-app navigation."
+      ]
+    },
+
+    "Input": {
+      "description": "Single-line text entry. Pair with Label and HelperText for forms.",
+      "element": "input",
+      "polymorphic": ["input"],
+      "props": {
+        "type": {
+          "type": "enum",
+          "values": ["text", "email", "password", "number", "search", "tel", "url"],
+          "default": "text"
+        },
+        "size": {
+          "type": "enum",
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "invalid": { "type": "boolean", "default": false }
+      },
+      "states": ["default", "hover", "focus", "disabled", "invalid"],
+      "slots": {
+        "leading-icon":  { "accepts": ["Icon"], "optional": true },
+        "trailing-icon": { "accepts": ["Icon", "Button"], "optional": true }
+      },
+      "tokens": {
+        "background":      "{color.semantic.background.surface}",
+        "foreground":      "{color.semantic.foreground.primary}",
+        "placeholder":     "{color.semantic.foreground.muted}",
+        "border":          "{color.semantic.border.default}",
+        "borderFocus":     "{color.semantic.border.focus}",
+        "borderInvalid":   "{color.semantic.status.danger}",
+        "shape": {
+          "radius":      "{dimension.radius.md}",
+          "borderWidth": "{dimension.border.thin}"
+        },
+        "spacing": {
+          "sm": { "paddingX": "{dimension.space.2}", "paddingY": "{dimension.space.1}" },
+          "md": { "paddingX": "{dimension.space.3}", "paddingY": "{dimension.space.2}" },
+          "lg": { "paddingX": "{dimension.space.4}", "paddingY": "{dimension.space.3}" }
+        },
+        "text": "{typography.style.bodyMd}"
+      },
+      "accessibility": {
+        "requires": [
+          "Every Input MUST be associated with a Label (visible or aria-labelledby).",
+          "Invalid Inputs MUST set aria-invalid=true and reference an error message via aria-describedby.",
+          "Required Inputs MUST set aria-required=true and indicate requirement visually."
+        ]
+      },
+      "constraints": [
+        "Do not place Input inside a Button or other interactive element.",
+        "Do not use placeholder as the only label — placeholders disappear on input."
+      ]
+    },
+
+    "Card": {
+      "description": "Surface that groups related content. Use sparingly — see decardification rule.",
+      "element": "section",
+      "polymorphic": ["section", "article", "div", "a"],
+      "props": {
+        "variant": {
+          "type": "enum",
+          "values": ["surface", "outline", "elevated"],
+          "default": "surface"
+        }
+      },
+      "states": ["default", "hover", "focus"],
+      "slots": {
+        "media":  { "accepts": ["Image", "Video"], "optional": true },
+        "header": { "accepts": ["text", "Heading", "Badge"], "optional": true },
+        "body":   { "accepts": ["text", "*"], "optional": false },
+        "footer": { "accepts": ["Button", "Link", "Badge"], "optional": true }
+      },
+      "tokens": {
+        "background": "{color.semantic.background.surface}",
+        "border":     "{color.semantic.border.subtle}",
+        "shadow":     "{shadow.sm}",
+        "shape": {
+          "radius":      "{dimension.radius.lg}",
+          "borderWidth": "{dimension.border.thin}"
+        },
+        "padding": "{dimension.space.6}",
+        "gap":     "{dimension.space.4}"
+      },
+      "constraints": [
+        "Apply the decardification rule before reaching for Card: if removing background, border, shadow, and radius does not hurt comprehension, do not use Card.",
+        "Do not nest Cards inside Cards.",
+        "Do not wrap every section of a page in a Card."
+      ]
+    },
+
+    "Badge": {
+      "description": "Compact label for status, count, or category.",
+      "element": "span",
+      "polymorphic": ["span"],
+      "props": {
+        "tone": {
+          "type": "enum",
+          "values": ["neutral", "accent", "success", "warning", "danger"],
+          "default": "neutral"
+        },
+        "size": {
+          "type": "enum",
+          "values": ["sm", "md"],
+          "default": "sm"
+        }
+      },
+      "states": ["default"],
+      "slots": {
+        "leading-icon": { "accepts": ["Icon"], "optional": true },
+        "children":     { "accepts": ["text"], "optional": false }
+      },
+      "tokens": {
+        "background": "{color.semantic.background.muted}",
+        "foreground": "{color.semantic.foreground.primary}",
+        "shape": {
+          "radius": "{dimension.radius.full}"
+        },
+        "padding": "{dimension.space.1} {dimension.space.2}",
+        "text":    "{typography.style.label}"
+      },
+      "constraints": [
+        "Badge is non-interactive. If users can act on it, use Button or Tag instead.",
+        "Do not place more than 5 Badges in a row — group or truncate."
+      ]
+    },
+
+    "Alert": {
+      "description": "Inline banner that communicates a status or important message.",
+      "element": "div",
+      "polymorphic": ["div"],
+      "props": {
+        "tone": {
+          "type": "enum",
+          "values": ["info", "success", "warning", "danger"],
+          "default": "info"
+        },
+        "dismissible": { "type": "boolean", "default": false }
+      },
+      "states": ["default"],
+      "slots": {
+        "icon":    { "accepts": ["Icon"], "optional": true },
+        "title":   { "accepts": ["text"], "optional": true },
+        "body":    { "accepts": ["text", "Link"], "optional": false },
+        "actions": { "accepts": ["Button"], "optional": true }
+      },
+      "tokens": {
+        "info":    { "background": "{color.semantic.background.muted}", "foreground": "{color.semantic.foreground.primary}" },
+        "success": { "background": "{color.primitive.success.100}",     "foreground": "{color.primitive.success.700}" },
+        "warning": { "background": "{color.primitive.warning.100}",     "foreground": "{color.primitive.warning.700}" },
+        "danger":  { "background": "{color.primitive.danger.100}",      "foreground": "{color.primitive.danger.700}" },
+        "shape":   { "radius": "{dimension.radius.md}", "borderWidth": "{dimension.border.thin}" },
+        "padding": "{dimension.space.4}",
+        "gap":     "{dimension.space.3}"
+      },
+      "accessibility": {
+        "role": "alert",
+        "requires": [
+          "Use role=alert only for time-sensitive messages; use role=status for non-urgent updates.",
+          "Dismissible Alerts MUST have an accessibly-labeled close button."
+        ]
+      },
+      "constraints": [
+        "Do not stack more than 2 Alerts in the same region.",
+        "Do not use Alert for transient feedback — use Toast instead."
+      ]
+    }
+  }
+}

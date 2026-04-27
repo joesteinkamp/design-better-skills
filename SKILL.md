@@ -9,6 +9,23 @@ platforms: both
 
 > This is the entry point for all AI-assisted design work. Before writing any code, use this document to analyze the design request, choose an aesthetic direction, and identify which specialized skills to load. Good design is intentional — every decision should have a reason.
 
+## The Three Layers of This Design Language
+
+This repo is a **design language template**. It has three layers, and they are NOT interchangeable:
+
+| Layer | Format | Purpose | Where |
+|-------|--------|---------|-------|
+| **1. Tokens** | DTCG JSON | The values: colors, spacing, typography, motion | [`examples/design-tokens.json`](examples/design-tokens.json) |
+| **2. Component manifest** | JSON | The closed set of components, with props, states, slots, token bindings, and constraints | [`examples/component-manifest.json`](examples/component-manifest.json) |
+| **3. Skills (this file + `skills/`)** | Markdown | The judgment: when to use what, what to refuse, how to compose | this file, [`skills/`](skills/) |
+
+**Generation rules:**
+- Every visual decision MUST resolve to a token in layer 1. No magic numbers, no inline colors.
+- Every component MUST exist in layer 2. Do not invent components outside the manifest.
+- Every aesthetic choice MUST be informed by layer 3. Default to the always-on foundation skills below.
+
+If you are generating UI: load this file, then `examples/design-tokens.json`, then `examples/component-manifest.json`, then the task-specific skills from the table below.
+
 ## Design Analysis Framework
 
 When asked to design or build any interface, work through these steps before writing code:
@@ -63,8 +80,9 @@ Map your task to the skills you need to load. **Always-on foundation skills** (l
 | Content organization | `skills/ux/information-architecture.md` |
 | Drag, swipe, keyboard controls | `skills/ux/interaction-patterns.md` |
 | Writing UI text | `skills/ux/content-strategy.md` |
-| Design tokens or theming | `skills/systems/design-tokens.md` |
+| Design tokens or theming | `skills/systems/design-tokens.md` + `examples/design-tokens.json` |
 | Reusable component API | `skills/systems/component-api-design.md` |
+| Defining or extending the component set | `skills/systems/component-manifest.md` + `examples/component-manifest.json` |
 | Design system documentation | `skills/systems/documentation.md` |
 | Multi-device support | `skills/responsive/responsive-strategy.md` |
 | Mobile-first approach | `skills/responsive/mobile-first.md` |

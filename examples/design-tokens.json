@@ -1,0 +1,237 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Example design tokens following the W3C Design Tokens Community Group (DTCG) format. This file is a TEMPLATE — replace the stub values with your design language's canonical decisions, but preserve the three-tier structure (primitive → semantic → component) and the $type annotations so any tokens transformer (Style Dictionary, Tokens Studio, Terrazzo, etc.) can consume it. Aliases use the {group.subgroup.token} reference syntax.",
+
+  "color": {
+    "$description": "Tier 1 (primitive): raw color ramps. Tier 2 (semantic): role-based aliases. Tier 3 (component): per-component bindings. Components MUST consume tier 2 or tier 3 only — never reach into tier 1 directly.",
+
+    "primitive": {
+      "neutral": {
+        "0":   { "$value": "#ffffff", "$type": "color" },
+        "50":  { "$value": "#f7f8f9", "$type": "color" },
+        "100": { "$value": "#eef0f2", "$type": "color" },
+        "200": { "$value": "#dde1e6", "$type": "color" },
+        "300": { "$value": "#c1c7d0", "$type": "color" },
+        "400": { "$value": "#9aa3af", "$type": "color" },
+        "500": { "$value": "#6b7280", "$type": "color" },
+        "600": { "$value": "#4b5563", "$type": "color" },
+        "700": { "$value": "#374151", "$type": "color" },
+        "800": { "$value": "#1f2937", "$type": "color" },
+        "900": { "$value": "#111827", "$type": "color" },
+        "1000":{ "$value": "#000000", "$type": "color" }
+      },
+      "accent": {
+        "50":  { "$value": "#eef4ff", "$type": "color" },
+        "100": { "$value": "#dbe6ff", "$type": "color" },
+        "200": { "$value": "#b7ccff", "$type": "color" },
+        "300": { "$value": "#8aaaff", "$type": "color" },
+        "400": { "$value": "#5b85f5", "$type": "color" },
+        "500": { "$value": "#3a63e0", "$type": "color" },
+        "600": { "$value": "#2a4cc2", "$type": "color" },
+        "700": { "$value": "#1f3a99", "$type": "color" },
+        "800": { "$value": "#172d75", "$type": "color" },
+        "900": { "$value": "#101f54", "$type": "color" }
+      },
+      "success": {
+        "100": { "$value": "#dcf5e3", "$type": "color" },
+        "500": { "$value": "#16a34a", "$type": "color" },
+        "700": { "$value": "#0e7a36", "$type": "color" }
+      },
+      "warning": {
+        "100": { "$value": "#fef3c7", "$type": "color" },
+        "500": { "$value": "#d97706", "$type": "color" },
+        "700": { "$value": "#92400e", "$type": "color" }
+      },
+      "danger": {
+        "100": { "$value": "#fde2e2", "$type": "color" },
+        "500": { "$value": "#dc2626", "$type": "color" },
+        "700": { "$value": "#991b1b", "$type": "color" }
+      }
+    },
+
+    "semantic": {
+      "$description": "Role-based aliases. Rebranding changes primitives; semantics remain stable.",
+      "background": {
+        "page":     { "$value": "{color.primitive.neutral.50}",  "$type": "color" },
+        "surface":  { "$value": "{color.primitive.neutral.0}",   "$type": "color" },
+        "muted":    { "$value": "{color.primitive.neutral.100}", "$type": "color" },
+        "inverse":  { "$value": "{color.primitive.neutral.900}", "$type": "color" }
+      },
+      "foreground": {
+        "primary":   { "$value": "{color.primitive.neutral.900}", "$type": "color" },
+        "secondary": { "$value": "{color.primitive.neutral.600}", "$type": "color" },
+        "muted":     { "$value": "{color.primitive.neutral.500}", "$type": "color" },
+        "inverse":   { "$value": "{color.primitive.neutral.0}",   "$type": "color" },
+        "onAccent":  { "$value": "{color.primitive.neutral.0}",   "$type": "color" }
+      },
+      "border": {
+        "subtle":  { "$value": "{color.primitive.neutral.100}", "$type": "color" },
+        "default": { "$value": "{color.primitive.neutral.200}", "$type": "color" },
+        "strong":  { "$value": "{color.primitive.neutral.400}", "$type": "color" },
+        "focus":   { "$value": "{color.primitive.accent.500}",  "$type": "color" }
+      },
+      "action": {
+        "primary": {
+          "background":      { "$value": "{color.primitive.accent.500}", "$type": "color" },
+          "backgroundHover": { "$value": "{color.primitive.accent.600}", "$type": "color" },
+          "foreground":      { "$value": "{color.primitive.neutral.0}",  "$type": "color" }
+        },
+        "danger": {
+          "background":      { "$value": "{color.primitive.danger.500}", "$type": "color" },
+          "backgroundHover": { "$value": "{color.primitive.danger.700}", "$type": "color" },
+          "foreground":      { "$value": "{color.primitive.neutral.0}",  "$type": "color" }
+        }
+      },
+      "status": {
+        "success": { "$value": "{color.primitive.success.500}", "$type": "color" },
+        "warning": { "$value": "{color.primitive.warning.500}", "$type": "color" },
+        "danger":  { "$value": "{color.primitive.danger.500}",  "$type": "color" }
+      }
+    }
+  },
+
+  "dimension": {
+    "space": {
+      "$description": "4px base scale. Use these for padding, margin, gap. Do not introduce off-scale values.",
+      "0":  { "$value": "0px",   "$type": "dimension" },
+      "1":  { "$value": "4px",   "$type": "dimension" },
+      "2":  { "$value": "8px",   "$type": "dimension" },
+      "3":  { "$value": "12px",  "$type": "dimension" },
+      "4":  { "$value": "16px",  "$type": "dimension" },
+      "5":  { "$value": "20px",  "$type": "dimension" },
+      "6":  { "$value": "24px",  "$type": "dimension" },
+      "8":  { "$value": "32px",  "$type": "dimension" },
+      "10": { "$value": "40px",  "$type": "dimension" },
+      "12": { "$value": "48px",  "$type": "dimension" },
+      "16": { "$value": "64px",  "$type": "dimension" },
+      "20": { "$value": "80px",  "$type": "dimension" },
+      "24": { "$value": "96px",  "$type": "dimension" },
+      "32": { "$value": "128px", "$type": "dimension" }
+    },
+    "radius": {
+      "none": { "$value": "0px",    "$type": "dimension" },
+      "sm":   { "$value": "4px",    "$type": "dimension" },
+      "md":   { "$value": "8px",    "$type": "dimension" },
+      "lg":   { "$value": "12px",   "$type": "dimension" },
+      "xl":   { "$value": "20px",   "$type": "dimension" },
+      "full": { "$value": "9999px", "$type": "dimension" }
+    },
+    "border": {
+      "thin":   { "$value": "1px", "$type": "dimension" },
+      "medium": { "$value": "2px", "$type": "dimension" },
+      "thick":  { "$value": "4px", "$type": "dimension" }
+    }
+  },
+
+  "typography": {
+    "$description": "Font families intentionally NOT defaulted to Inter/Roboto/Montserrat — see skills/quality/ai-slop-anti-patterns.md. Pick a typeface that expresses your aesthetic direction.",
+    "family": {
+      "display": { "$value": ["Fraunces", "Georgia", "serif"], "$type": "fontFamily" },
+      "body":    { "$value": ["IBM Plex Sans", "system-ui", "sans-serif"], "$type": "fontFamily" },
+      "mono":    { "$value": ["JetBrains Mono", "ui-monospace", "monospace"], "$type": "fontFamily" }
+    },
+    "weight": {
+      "regular":  { "$value": 400, "$type": "fontWeight" },
+      "medium":   { "$value": 500, "$type": "fontWeight" },
+      "semibold": { "$value": 600, "$type": "fontWeight" },
+      "bold":     { "$value": 700, "$type": "fontWeight" }
+    },
+    "size": {
+      "xs":   { "$value": "12px", "$type": "dimension" },
+      "sm":   { "$value": "14px", "$type": "dimension" },
+      "md":   { "$value": "16px", "$type": "dimension" },
+      "lg":   { "$value": "18px", "$type": "dimension" },
+      "xl":   { "$value": "20px", "$type": "dimension" },
+      "2xl":  { "$value": "24px", "$type": "dimension" },
+      "3xl":  { "$value": "30px", "$type": "dimension" },
+      "4xl":  { "$value": "36px", "$type": "dimension" },
+      "5xl":  { "$value": "48px", "$type": "dimension" },
+      "6xl":  { "$value": "60px", "$type": "dimension" }
+    },
+    "lineHeight": {
+      "tight":   { "$value": 1.15, "$type": "number" },
+      "snug":    { "$value": 1.3,  "$type": "number" },
+      "normal":  { "$value": 1.5,  "$type": "number" },
+      "relaxed": { "$value": 1.7,  "$type": "number" }
+    },
+    "letterSpacing": {
+      "tight":  { "$value": "-0.02em", "$type": "dimension" },
+      "normal": { "$value": "0em",     "$type": "dimension" },
+      "wide":   { "$value": "0.04em",  "$type": "dimension" }
+    },
+    "style": {
+      "$description": "Composite typography tokens. Bind these to text roles in component manifests.",
+      "displayLg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily":    "{typography.family.display}",
+          "fontSize":      "{typography.size.5xl}",
+          "fontWeight":    "{typography.weight.bold}",
+          "lineHeight":    "{typography.lineHeight.tight}",
+          "letterSpacing": "{typography.letterSpacing.tight}"
+        }
+      },
+      "bodyMd": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily":    "{typography.family.body}",
+          "fontSize":      "{typography.size.md}",
+          "fontWeight":    "{typography.weight.regular}",
+          "lineHeight":    "{typography.lineHeight.normal}",
+          "letterSpacing": "{typography.letterSpacing.normal}"
+        }
+      },
+      "label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily":    "{typography.family.body}",
+          "fontSize":      "{typography.size.sm}",
+          "fontWeight":    "{typography.weight.medium}",
+          "lineHeight":    "{typography.lineHeight.snug}",
+          "letterSpacing": "{typography.letterSpacing.normal}"
+        }
+      }
+    }
+  },
+
+  "shadow": {
+    "sm": {
+      "$type": "shadow",
+      "$value": { "color": "#0000001a", "offsetX": "0px", "offsetY": "1px", "blur": "2px",  "spread": "0px" }
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": { "color": "#00000014", "offsetX": "0px", "offsetY": "4px", "blur": "12px", "spread": "0px" }
+    },
+    "lg": {
+      "$type": "shadow",
+      "$value": { "color": "#0000001f", "offsetX": "0px", "offsetY": "12px", "blur": "32px", "spread": "0px" }
+    }
+  },
+
+  "motion": {
+    "duration": {
+      "instant": { "$value": "0ms",   "$type": "duration" },
+      "fast":    { "$value": "120ms", "$type": "duration" },
+      "normal":  { "$value": "200ms", "$type": "duration" },
+      "slow":    { "$value": "320ms", "$type": "duration" }
+    },
+    "easing": {
+      "standard": { "$value": [0.2, 0, 0, 1],     "$type": "cubicBezier" },
+      "enter":    { "$value": [0, 0, 0.2, 1],     "$type": "cubicBezier" },
+      "exit":     { "$value": [0.4, 0, 1, 1],     "$type": "cubicBezier" },
+      "spring":   { "$value": [0.5, 1.6, 0.4, 1], "$type": "cubicBezier" }
+    }
+  },
+
+  "zIndex": {
+    "base":    { "$value": 0,    "$type": "number" },
+    "dropdown":{ "$value": 100,  "$type": "number" },
+    "sticky":  { "$value": 200,  "$type": "number" },
+    "overlay": { "$value": 300,  "$type": "number" },
+    "modal":   { "$value": 400,  "$type": "number" },
+    "popover": { "$value": 500,  "$type": "number" },
+    "toast":   { "$value": 600,  "$type": "number" },
+    "max":     { "$value": 9999, "$type": "number" }
+  }
+}
